@@ -1,0 +1,43 @@
+name: PolyglotKeyboard
+options:
+  bundleIdPrefix: com.polyglot
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+
+targets:
+  PolyglotKeyboard:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/App
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.polyglot.keyboard
+        PRODUCT_NAME: Polyglot
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_KEY_CFBundleDisplayName: Polyglot
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGNING_ALLOWED: NO
+    dependencies:
+      - target: PolyglotKeyboardExtension
+
+  PolyglotKeyboardExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Sources/Keyboard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.polyglot.keyboard.extension
+        PRODUCT_NAME: PolyglotKeyboardExtension
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Polyglot Keyboard
+        INFOPLIST_KEY_NSExtension_NSExtensionPointIdentifier: com.apple.keyboard-service
+        INFOPLIST_KEY_NSExtension_NSExtensionPrincipalClass: "$(PRODUCT_MODULE_NAME).KeyboardViewController"
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGNING_ALLOWED: NO
