@@ -1,0 +1,30 @@
+import SwiftUI
+
+@main
+struct PolyglotApp: App {
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+        }
+    }
+}
+
+struct ContentView: View {
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 20) {
+                Image(systemName: "character.bubble")
+                    .font(.system(size: 60))
+                    .foregroundStyle(.blue)
+
+                Text("Polyglot Keyboard")
+                    .font(.largeTitle.bold())
+
+                Text("Translate as you type.")
+                    .foregroundStyle(.secondary)
+            }
+            .padding()
+            .navigationTitle("Polyglot")
+        }
+    }
+}
